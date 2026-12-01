@@ -1,0 +1,82 @@
+# Builds Study-Buddy.exe on a GitHub-hosted Windows runner and, once SignPath
+# is set up, signs it and puts the signed exe and zip on the release.
+#
+# SignPath settings (repository Settings > Secrets and variables > Actions):
+#   secret    SIGNPATH_API_TOKEN          an API token of a CI user in SignPath
+#   variable  SIGNPATH_ORGANIZATION_ID    from SignPath's organization settings
+#   variable  SIGNPATH_PROJECT_SLUG       e.g. study-buddy
+#   variable  SIGNPATH_POLICY_SLUG        release-signing
+# Without the secret, this only builds and keeps the exe as a workflow artifact.
+
+name: Build and sign
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    # A signing request waits for someone to approve it in SignPath.
+    timeout-minutes: 300
+    env:
+      SIGNING: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python -m pip install --upgrade pip
+          .\build.ps1
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item "dist\Study Buddy.exe" out\Study-Buddy.exe
+
+      - name: Keep the unsigned exe
+        id: unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: Study-Buddy-unsigned
+          path: out/Study-Buddy.exe
+          if-no-files-found: error
+
+      - name: Sign with SignPath
+        if: env.SIGNING == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 14400
+          output-artifact-directory: signed
+
+      - name: Check the signature
+        if: env.SIGNING == 'true'
+        shell: pwsh
+        run: |
+          $sig = Get-AuthenticodeSignature signed\Study-Buddy.exe
+          if ($sig.Status -ne 'Valid') { throw "Signature is $($sig.Status)" }
+          Write-Host "Signed by $($sig.SignerCertificate.Subject)"
+
+      - name: Replace the release files with the signed ones
+        if: env.SIGNING == 'true' && github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          Compress-Archive -Path signed\Study-Buddy.exe -DestinationPath signed\Study-Buddy.zip -Force
+          gh release upload $env:TAG signed\Study-Buddy.exe signed\Study-Buddy.zip --clobber --repo $env:GITHUB_REPOSITORY

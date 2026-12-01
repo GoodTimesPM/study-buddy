@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paste into SignPath: Project > Artifact configurations.
+     GitHub Actions uploads the exe as a zipped workflow artifact, so the root is a zip. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="Study-Buddy.exe" product-name="Study Buddy">
+      <authenticode-sign/>
+    </pe-file>
+  </zip-file>
+</artifact-configuration>
