@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Buddy: find every slide and page about a topic</title>
+<meta name="description" content="A free Windows app for students. Add your class folders, type a word like tibia, and see every PowerPoint slide, PDF page and note that covers it.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<!-- Built by tools/build_site.py from app/ui/guide.html. Edit those, not this file. -->
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="img/icon.png" alt="" width="40" height="40"><span>Study Buddy</span></div>
+    <h1>Find every slide and page about a topic</h1>
+    <p class="lede">Add your class folders. Type a word like <b>tibia</b>. Study Buddy shows every PowerPoint slide, PDF page and note that mentions it, with the word highlighted.</p>
+    <div class="cta">
+      <a class="download" href="{{DOWNLOAD}}">Download Study Buddy</a>
+      <p class="facts">Free. For Windows 10 and 11. Version {{VERSION}}, about {{SIZE}} MB.<br>No account, no internet needed, your files stay on your computer.</p>
+    </div>
+    <p class="next">After it downloads, follow the steps in <a href="#get">Get Study Buddy</a> below.</p>
+  </div>
+  <figure class="shot wrap"><img src="img/results.png" alt="Study Buddy showing search results for tibia, grouped by file, with a slide preview" width="1280" height="800"></figure>
+</header>
+
+<main class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    {{TOC}}
+  </nav>
+  <div class="guide">
+{{GUIDE}}
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Study Buddy is free and open source. <a href="https://github.com/GoodTimesPM/study-buddy">See the code on GitHub</a> (for programmers; you don't need it to use Study Buddy).</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* The Study Buddy download page. Colors match the app (app/ui/style.css). */
+:root {
+  --bg: #F7F6F3; --surface: #FFFFFF; --line: #E2DFD8;
+  --text: #1F1E1B; --muted: #625F58;
+  --accent: #1F5FBF; --accent-hover: #194F9F; --on-accent: #FFFFFF;
+  --kind-slides: #A44A15; --kind-pdf: #B02F3A; --kind-word: #2A5CA8; --kind-text: #66625B;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --surface: #201F1E; --line: #34322F;
+    --text: #EDEBE7; --muted: #ABA79F;
+    --accent: #6EA2F0; --accent-hover: #8AB5F5; --on-accent: #0E1A2E;
+    --kind-slides: #F0A46B; --kind-pdf: #F08A92; --kind-word: #8DB3EE; --kind-text: #B5B1A9;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--font); }
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-hover); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+img { max-width: 100%; height: auto; }
+
+.hero { padding: 40px 0 8px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 20px; }
+.hero h1 { font-size: clamp(30px, 6vw, 44px); margin: 24px 0 12px; }
+.lede { font-size: 19px; color: var(--muted); margin: 0; text-wrap: pretty; }
+.cta { margin-top: 28px; }
+.download {
+  display: inline-block; padding: 16px 32px; border-radius: 10px;
+  background: var(--accent); color: var(--on-accent); font-size: 20px; font-weight: 600; text-decoration: none;
+}
+.download:hover { background: var(--accent-hover); color: var(--on-accent); }
+.facts { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+.next { margin: 20px 0 0; }
+.shot { margin-top: 32px; }
+.shot img, .guide figure img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.08); display: block; }
+
+.toc { margin-top: 40px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.toc h2 { font-size: 15px; margin: 0 0 8px; color: var(--muted); }
+.toc ul { margin: 0; padding: 0; list-style: none; columns: 2 220px; }
+.toc li { padding: 2px 0; }
+
+.guide section { padding-top: 32px; scroll-margin-top: 16px; }
+.guide h2 { font-size: 26px; margin: 0 0 12px; }
+.guide p, .guide li { text-wrap: pretty; }
+.guide ol, .guide ul { padding-left: 1.4em; }
+.guide li + li { margin-top: 6px; }
+.guide .steps li::marker { font-weight: 700; color: var(--accent); }
+.guide .tip { color: var(--muted); }
+.guide figure { margin: 20px 0 0; }
+.guide .kinds { list-style: none; padding: 0; }
+.guide .kind-dot { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 10px; vertical-align: -1px; }
+.guide .kind-slides { background: var(--kind-slides); }
+.guide .kind-pdf { background: var(--kind-pdf); }
+.guide .kind-word { background: var(--kind-word); }
+.guide .kind-text { background: var(--kind-text); }
+.guide details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; background: var(--surface); }
+.guide details + details { margin-top: 8px; }
+.guide summary { cursor: pointer; font-weight: 600; }
+.guide details p { margin-bottom: 4px; }
+
+footer { margin-top: 56px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
