@@ -10,10 +10,12 @@ if (-not (Test-Path .venv)) {
 .\.venv\Scripts\python -m pip install -r requirements.txt
 
 .\.venv\Scripts\python tools\make_icon.py
+.\.venv\Scripts\python tools\version_info.py
 
 .\.venv\Scripts\pyinstaller --noconfirm --clean --onefile --windowed `
     --name "Study Buddy" `
     --icon assets\icon.ico `
+    --version-file build\version_info.txt `
     --add-data "app\ui;ui" `
     --paths app `
     --collect-submodules winrt `
