@@ -10,7 +10,10 @@ Free. For Windows 10 and 11. No account and no internet needed. Your files stay 
 
 Your browser saves a file called **Study-Buddy.exe**. Open it, and Study Buddy asks if you want to install it. Click **Install**.
 
-If Windows shows a blue box that says **"Windows protected your PC"**, click **More info**, then **Run anyway**.
+Study Buddy is new, so Windows and Edge don't recognize it yet and may warn you twice:
+
+1. **Edge says "Study-Buddy.exe isn't commonly downloaded"** (or the file ends in **.crdownload**): press **Ctrl+J** to open Downloads, click the **three dots** next to Study-Buddy.exe, click **Keep**, then **Show more**, then **Keep anyway**.
+2. **Windows shows a blue box that says "Windows protected your PC"**: click **More info**, then **Run anyway**.
 
 **Need help?** The [Study Buddy guide](https://goodtimespm.github.io/study-buddy/) walks through every step with pictures, from installing to searching to fixing problems. The same guide is inside the app under **Help**.
 
