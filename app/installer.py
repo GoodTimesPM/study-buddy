@@ -16,7 +16,7 @@ import sys
 
 APP_NAME = "Study Buddy"
 EXE_NAME = "Study Buddy.exe"
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\StudyBuddy"
 NO_WINDOW = 0x08000000
 
