@@ -1,5 +1,11 @@
 # What's new in Study Buddy
 
+## 1.6.1
+
+- The download is now **Study-Buddy.zip**. Open it and double-click **Study-Buddy.exe** inside. Browsers stop new programs less often when they come in a zip.
+- The guide explains what to do when Edge holds the download or Windows shows "Windows protected your PC".
+- Study Buddy's file now carries its name and version, which Windows shows under Properties.
+
 ## 1.6.0
 
 - A guide for new users, under the new **Help** button. It covers adding folders, searching, reading results, opening slides and pages, updating and removing Study Buddy, and what to do when something doesn't work.

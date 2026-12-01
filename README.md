@@ -6,18 +6,18 @@ Free. For Windows 10 and 11. No account and no internet needed. Your files stay 
 
 ## Download
 
-### [Click here to download Study Buddy](https://github.com/GoodTimesPM/study-buddy/releases/latest/download/Study-Buddy.exe)
+### [Click here to download Study Buddy](https://github.com/GoodTimesPM/study-buddy/releases/latest/download/Study-Buddy.zip)
 
-Your browser saves a file called **Study-Buddy.exe**. Open it, and Study Buddy asks if you want to install it. Click **Install**.
+Your browser saves a file called **Study-Buddy.zip**. Open it, then double-click **Study-Buddy.exe** inside. Study Buddy asks if you want to install it. Click **Install**.
 
 Study Buddy is new, so Windows and Edge don't recognize it yet and may warn you twice:
 
-1. **Edge says "Study-Buddy.exe isn't commonly downloaded"** (or the file ends in **.crdownload**): press **Ctrl+J** to open Downloads, click the **three dots** next to Study-Buddy.exe, click **Keep**, then **Show more**, then **Keep anyway**.
+1. **Edge says the file "isn't commonly downloaded"** (or it ends in **.crdownload**): press **Ctrl+J** to open Downloads, click the **three dots** next to the Study Buddy file, click **Keep**, then **Show more**, then **Keep anyway**.
 2. **Windows shows a blue box that says "Windows protected your PC"**: click **More info**, then **Run anyway**.
 
 **Need help?** The [Study Buddy guide](https://goodtimespm.github.io/study-buddy/) walks through every step with pictures, from installing to searching to fixing problems. The same guide is inside the app under **Help**.
 
-**Already have it?** To update, download it again from the link above and open the file. Click **Update** when it asks. Your folders and settings stay the way they were.
+**Already have it?** To update, download it again from the link above, open it and double-click Study-Buddy.exe. Click **Update** when it asks. Your folders and settings stay the way they were.
 
 You don't need a GitHub account for any of this. Everything below this line is for programmers.
 
@@ -51,7 +51,9 @@ app/
   installer.py   the per-user install, shortcuts and uninstall
   ui/            the page: index.html, app.js, style.css, guide.html (the guide)
 docs/            the download website, built from app/ui/guide.html
-tools/           build_site.py (the website), make_icon.py
+tools/           build_site.py (the website), make_icon.py, version_info.py
+.github/         the release build, signed through SignPath
+signpath/        the SignPath artifact configuration
 tests/           smoke.py, figures_test.py, ocr_test.py, make_samples.py
 build.ps1        makes dist\Study Buddy.exe
 ```
@@ -83,6 +85,23 @@ The tests build a small sample library first, which needs `reportlab`:
 ### The guide and the website
 
 `app/ui/guide.html` is the one copy of the guide. The app shows it under Help. `tools/build_site.py` turns it into the website in `docs/`. Parts marked `data-only="app"` or `data-only="web"` appear in only one of the two.
+
+### Releases
+
+`.github/workflows/release.yml` builds the exe on a GitHub-hosted Windows runner whenever a release is published, or by hand from the Actions tab. When the SignPath settings are in place it sends the exe to SignPath for signing and replaces the release's `Study-Buddy.exe` and `Study-Buddy.zip` with the signed ones. Without them it only builds, and the exe is kept as a workflow artifact.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Signing starts with the first release after SignPath Foundation approves the project. Releases before that are unsigned.
+
+- Committers and reviewers: [GoodTimesPM](https://github.com/GoodTimesPM)
+- Approvers: [GoodTimesPM](https://github.com/GoodTimesPM)
+
+Every signed file is built from this repository by GitHub Actions, and every signing request is approved by hand.
+
+Privacy: this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. Study Buddy works offline. The only time it reaches the internet is when you click a link to the Study Buddy website, which opens in your browser.
 
 ## License
 
