@@ -1,0 +1,86 @@
+# Study Buddy
+
+Find every slide and page about a topic in your class files. Add your class folders, type a word like **tibia**, and Study Buddy shows every PowerPoint slide, PDF page and note that mentions it, with the word highlighted.
+
+Free. For Windows 10 and 11. No account and no internet needed. Your files stay on your computer.
+
+## Download
+
+### [Click here to download Study Buddy](https://github.com/GoodTimesPM/study-buddy/releases/latest/download/Study-Buddy.exe)
+
+Your browser saves a file called **Study-Buddy.exe**. Open it, and Study Buddy asks if you want to install it. Click **Install**.
+
+If Windows shows a blue box that says **"Windows protected your PC"**, click **More info**, then **Run anyway**.
+
+**Need help?** The [Study Buddy guide](https://goodtimespm.github.io/study-buddy/) walks through every step with pictures, from installing to searching to fixing problems. The same guide is inside the app under **Help**.
+
+**Already have it?** To update, download it again from the link above and open the file. Click **Update** when it asks. Your folders and settings stay the way they were.
+
+You don't need a GitHub account for any of this. Everything below this line is for programmers.
+
+![Study Buddy showing search results for tibia, grouped by file, with a slide preview](docs/img/results.png)
+
+---
+
+## For programmers
+
+Study Buddy is a Python desktop app: a [pywebview](https://pywebview.flowrl.com/) window (WebView2) over plain HTML, CSS and JavaScript, with a SQLite FTS5 index behind it. PyInstaller packs it into one exe that installs itself per user, with no admin prompt.
+
+What it reads:
+
+| Files | How |
+| --- | --- |
+| `.pptx` | python-pptx: slide text, tables and speaker notes |
+| `.pdf` | pypdfium2: page text, plus Windows OCR for scanned pages and figures |
+| `.docx` | python-docx: paragraphs and tables, split into sections at headings |
+| `.txt`, `.md` | read as is |
+| `.ppt`, `.doc` | converted through PowerPoint or Word over COM, when Office is installed |
+
+Pictures in slides and Word files, and scanned PDF pages, go through the OCR engine built into Windows (`Windows.Media.Ocr`, through pywinrt).
+
+### Layout
+
+```
+app/
+  main.py        window, the API the page calls, opening files at a slide or page
+  library.py     reading each file type, the SQLite index, search and ranking
+  ocr.py         Windows OCR
+  installer.py   the per-user install, shortcuts and uninstall
+  ui/            the page: index.html, app.js, style.css, guide.html (the guide)
+docs/            the download website, built from app/ui/guide.html
+tools/           build_site.py (the website), make_icon.py
+tests/           smoke.py, figures_test.py, ocr_test.py, make_samples.py
+build.ps1        makes dist\Study Buddy.exe
+```
+
+### Run it from source
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python app\main.py
+```
+
+Set `STUDY_BUDDY_DATA` to a folder to keep a test index apart from your real one.
+
+The tests build a small sample library first, which needs `reportlab`:
+
+```powershell
+.venv\Scripts\pip install reportlab
+.venv\Scripts\python tests\make_samples.py $env:TEMP\sb-samples
+.venv\Scripts\python tests\smoke.py $env:TEMP\sb-samples
+```
+
+### Build the exe
+
+```powershell
+.\build.ps1
+```
+
+### The guide and the website
+
+`app/ui/guide.html` is the one copy of the guide. The app shows it under Help. `tools/build_site.py` turns it into the website in `docs/`. Parts marked `data-only="app"` or `data-only="web"` appear in only one of the two.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
