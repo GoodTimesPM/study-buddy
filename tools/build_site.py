@@ -21,7 +21,8 @@ from installer import VERSION  # noqa: E402
 
 REPO = "https://github.com/GoodTimesPM/study-buddy"
 # GitHub sends this link to the newest release's file, so it never goes stale.
-DOWNLOAD = REPO + "/releases/latest/download/Study-Buddy.exe"
+# A zip, because Edge holds back a new .exe as "not commonly downloaded" more often.
+DOWNLOAD = REPO + "/releases/latest/download/Study-Buddy.zip"
 
 
 def build() -> str:
@@ -38,6 +39,7 @@ def build() -> str:
         for sid, title in re.findall(r'<section id="([\w-]+)">\s*<h2>(.*?)</h2>', guide, re.S)
     )
     exe = os.path.join(ROOT, "dist", "Study Buddy.exe")
+    # Compression barely shrinks the exe (PyInstaller already packs it), so its size is close.
     size = round(os.path.getsize(exe) / 1e6) if os.path.isfile(exe) else 30
 
     page = open(os.path.join(ROOT, "site", "template.html"), encoding="utf-8").read()
